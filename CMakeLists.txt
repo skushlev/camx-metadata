@@ -33,6 +33,17 @@ set_target_properties(camx_metadata PROPERTIES
     OUTPUT_NAME "camx_metadata"
 )
 
-install(TARGETS camx_metadata DESTINATION lib)
-install(DIRECTORY camera/include/system DESTINATION include)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/camx_metadata.pc DESTINATION lib/pkgconfig)
+install(TARGETS
+  camx_metadata
+  DESTINATION
+  ${CMAKE_INSTALL_LIBDIR})
+
+install(DIRECTORY
+  camera/include/system
+  DESTINATION
+  include)
+
+install(FILES
+  ${CMAKE_CURRENT_BINARY_DIR}/camx_metadata.pc
+  DESTINATION
+  ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
